@@ -9,7 +9,7 @@ kopf=z.readline().rstrip("\n").split("\t");ix={k:i for i,k in enumerate(kopf)}
 for k in ["code","product_name","brands","countries_tags","energy-kcal_100g","energy_100g","proteins_100g","carbohydrates_100g","fat_100g","serving_quantity"]:assert k in ix,(k,kopf[:20])
 ERS=str.maketrans({"’":"'","‘":"'","“":'"',"”":'"',"„":'"',"–":"-","—":"-","…":"...","œ":"oe","Œ":"OE","\u00a0":" "})
 def text(s,n):
-    s=unicodedata.normalize("NFC",s).translate(ERS).replace("&quot;",'"').replace("&amp;","&");s=re.sub(r"[<>\t\r\n]"," ",s).encode("latin-1","ignore").decode("latin-1");return re.sub(r"\s+"," ",s).strip()[:n].strip()
+    s=unicodedata.normalize("NFC",s).translate(ERS).replace("&quot;",'"').replace("&amp;","&");s=re.sub(r"[<>\\\t\r\n]"," ",s).encode("latin-1","ignore").decode("latin-1");return re.sub(r"\s+"," ",s).strip()[:n].strip()
 def zahl(a,k,mx):
     try:v=float(a[ix[k]])
     except (ValueError,IndexError,KeyError):return None
@@ -34,7 +34,7 @@ for zeile in z:
     b=text(a[ix["brands"]].split(",")[0],40);p=zahl(a,"serving_quantity",2000) or 0
     m=a[ix["quantity"]].lower() if "quantity" in ix else "";ml=1 if re.search(r"\d\s*(ml|cl|l|liter)\b",m) else 0
     s=zahl(a,"unique_scans_n",1e9) if "unique_scans_n" in ix else 0
-    da.add(c);o.append((-(s or 0),c,"\t".join([c,n,b,f(k),f(e),f(h),f(t),f(p) if p else "","1" if ml else ""]).rstrip("\t")))
+    da.add(c);s=(s or 0)*(8 if re.match(r"4[0-4]",c) or len(c)==8 else 1);o.append((-s,c,"\t".join([c,n,b,f(k),f(e),f(h),f(t),f(p) if p else "","1" if ml else ""]).rstrip("\t")))
 o.sort();assert len(o)>50000,len(o)
 d=("\n"+"\n".join(x[2] for x in o)+"\n").encode("utf-8");g=gzip.compress(d,9,mtime=0)
 open("daten/produkte.bin","wb").write(g)
