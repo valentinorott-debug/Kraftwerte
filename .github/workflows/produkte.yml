@@ -1,0 +1,21 @@
+name: Produktdaten bauen
+on:
+  workflow_dispatch:
+  push:
+    paths: ["daten/bauen.py"]
+permissions:
+  contents: write
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 daten/bauen.py
+      - run: |
+          git config user.name "Kraft-App"
+          git config user.email "vale@kraftwerte.local"
+          git add daten/produkte.bin daten/info.json
+          git commit -m "Produktdaten Deutschland aktualisiert"
+          git pull --rebase origin main
+          git push
