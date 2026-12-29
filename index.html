@@ -112,7 +112,7 @@ h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:
 <div id="toast" class="toast" role="status"></div>
 <script>
 "use strict";
-var VER="9",API="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/kraft";
+var VER="10",API="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/kraft";
 var GRUPPEN=[["push","Push"],["pull","Pull"],["beine","Beine"]],GNAME={push:"Push",pull:"Pull",beine:"Beine"};
 var GRUND=["Bank flach","Schrägbank KH","Military press","HSPU","Pulldowns breit","Iso lateral row untergriff","Pulldowns eng untergriff","Squats","RDL"];
 var START={push:["Bank flach","Schrägbank KH","Cable Fly","Military press","Gerät seitheben","Dips","Cable Trizepsseil"],pull:["Pulldowns breit","Iso lateral row untergriff","Pulldowns eng untergriff","Reverse butterfly","Bizeps curls Hammer sitzen","Preacher"],beine:["Squats","RDL","Beinstrecker","Beincurl"]};
@@ -403,14 +403,35 @@ function vEssen(){
   SLOTS.forEach(function(n,i){var l=a.filter(function(x){return x.s===i;}),t=summeE(l);
     h+='<section class="mahl"><div class="mk"><h2>'+n+'</h2>'+(l.length?'<span class="leise">'+tz(t.k)+' kcal · '+Math.round(t.e)+' g Protein</span>':"")+'<button class="ic" data-t="eplus" data-n="'+i+'" aria-label="'+n+': Lebensmittel eintragen">'+I.plus+'</button></div>'
       +l.map(function(x){return '<button class="liste" data-t="eoeffne" data-id="'+x.id+'"><span><b>'+esc(x.n)+'</b><span class="leise">'+(x.g?kg(x.g)+' '+((produkt(x.p)||{}).ml?"ml":"g")+' · ':"")+kg(r1(x.e))+' g Protein</span></span><b>'+tz(x.k)+'</b></button>';}).join("")+'</section>';});
-  return h+'</div><div class="edock"><div><button class="kn" data-t="escan">'+I.scan+'Scannen</button><button class="kn haupt" data-t="eplus" data-n="-1">'+I.plus+'Eintragen</button></div></div>'+leisteUnten();}
+  return h+'<div id="pd">'+vPd()+'</div></div><div class="edock"><div><button class="kn" data-t="escan">'+I.scan+'Scannen</button><button class="kn haupt" data-t="eplus" data-n="-1">'+I.plus+'Eintragen</button></div></div>'+leisteUnten();}
+/* Deutsche Produkte offline: eine gepackte Textdatei, haeufig gescannte zuerst. Zeile: Code, Name, Marke, kcal, Eiweiss, KH, Fett, Portion, ml */
+var PD=null,PDI=hol("pdinfo",null),PDP=null,PNEU=null,PDS="";
+function pdText(buf){return new Response(new Response(buf).body.pipeThrough(new DecompressionStream("gzip"))).text();}
+function pdLesen(){if(PD)return Promise.resolve(PD);if(!PDI)return Promise.reject(new Error("nicht geladen"));if(PDP)return PDP;
+  return PDP=caches.open("kraft-produkte").then(function(c){return c.match("daten/produkte.bin");}).then(function(x){if(!x)throw new Error("weg");return x.arrayBuffer();}).then(pdText).then(function(t){PDP=null;PD=t;return t;},function(e){PDP=null;PDI=null;leg("pdinfo",null);throw e;});}
+function pdPruefen(){if(PNEU)return;fetch("daten/info.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.n>0){PNEU=j;pdZeig();}}).catch(function(){});}
+function pdHolen(){if(PDS||!PNEU)return;if(!window.DecompressionStream||!window.caches){toast("Dafür braucht dein iPhone ein neueres iOS");return;}
+  var inf=PNEU;PDS="0 %";pdZeig();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+  fetch("daten/produkte.bin?"+inf.stand,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("Laden fehlgeschlagen");if(!r.body||!r.body.getReader)return r.arrayBuffer();var l=r.body.getReader(),t=[],n=0;return (function weiter(){return l.read().then(function(x){if(x.done)return new Blob(t).arrayBuffer();t.push(x.value);n+=x.value.length;var p=Math.min(99,Math.floor(n/inf.bytes*100))+" %";if(p!==PDS){PDS=p;pdZeig();}return weiter();});})();})
+    .then(function(b){if(b.byteLength!==inf.bytes)throw new Error("Datei unvollständig, bitte nochmal laden");return pdText(b).then(function(t){return caches.open("kraft-produkte").then(function(c){return c.put("daten/produkte.bin",new Response(b));}).then(function(){PD=t;PDI=inf;leg("pdinfo",inf);PDS="";pdZeig();toast(tz(inf.n)+" Produkte sind jetzt offline da");});});})
+    .catch(function(e){PDS="";pdZeig();toast(fehlerText(e));});}
+function vPd(){var i=PDI,neu=PNEU&&(!i||PNEU.stand>i.stand);if(!i&&!PNEU)return "";return '<div class="karte" style="margin-top:32px;padding-block:4px"><div class="liste"><span><b>Produkte offline</b><span class="leise">'+(i?tz(i.n)+' gespeichert, Stand '+schoen(i.stand).slice(-6):tz(PNEU.n)+' deutsche Produkte aufs Handy laden')+'</span></span>'+(PDS?'<b role="status">'+PDS+'</b>':neu?'<button class="kn" style="min-height:44px;font-size:14px;padding:0 12px" data-t="pdholen">'+(i?"Aktualisieren":"Laden")+' ('+Math.max(1,Math.round(PNEU.bytes/1e6))+' MB)</button>':'<span class="auf" aria-label="geladen">✓</span>')+'</div></div><p class="leise klein" style="text-align:center;margin-top:8px">Produktdaten: Open Food Facts, ODbL</p>';}
+function pdZeig(){var e=$("#pd");if(e)e.innerHTML=vPd();}
+function pdZeile(z){var a=z.split("\t"),p={id:a[0],n:a[1],k:+a[3],e:+a[4],h:+a[5],f:+a[6],pg:+a[7]||0};if(a[2])p.m=a[2];if(a[8])p.ml=1;p.zweifel=Math.abs(4*p.e+4*p.h+9*p.f-p.k)>Math.max(35,p.k*.3);return p;}
+function codes(c){return c.length===12?[c,"0"+c]:c.length===13&&c[0]==="0"?[c,c.slice(1)]:[c];}
+function pdCode(c){if(!PD||!/^\d+$/.test(c))return null;var l=codes(c);for(var i=0;i<l.length;i++){var p=PD.indexOf("\n"+l[i]+"\t");if(p>=0)return pdZeile(PD.slice(p+1,PD.indexOf("\n",p+1)));}return null;}
+var UML={a:"(?:ae|[aàáâãäå])",o:"(?:oe|[oòóôõöø])",u:"(?:ue|[uùúûü])",e:"[eèéêë]",i:"[iìíîï]",c:"[cç]",n:"[nñ]"};
+function pdSuche(q){var w=norm(q).split(/[^a-z0-9]+/).filter(Boolean).sort(function(a,b){return b.length-a.length;});if(!PD||!w.length||w[0].length<2)return [];
+  var re=new RegExp(w[0].replace(/ss|./g,function(c){return c==="ss"?"(?:ss|ß)":UML[c]||c;}),"gi"),o=[],m,t0=performance.now(),n=0;
+  while(o.length<60&&(m=re.exec(PD))){var a=PD.lastIndexOf("\n",m.index)+1,b=PD.indexOf("\n",m.index);if(b<0)break;var z=PD.slice(a,b),f=z.split("\t",3),t=norm(f[1]+" "+(f[2]||""));if(w.every(function(x){return t.indexOf(x)>=0;}))o.push(pdZeile(z));re.lastIndex=b;if(++n%200===0&&performance.now()-t0>150)break;}
+  var da={};return o.filter(function(p){var k=norm(p.n+(p.m||""))+p.k;if(p.zweifel||da[k])return false;da[k]=1;return true;}).map(function(p,i){return [norm(p.n).indexOf(w[0])===0?0:1,i,p];}).sort(function(x,y){return x[0]-y[0]||x[1]-y[1];}).slice(0,25).map(function(x){return x[2];});}
 /* Blatt: auswaehlen */
 var ESUCHE="",EONLINE=null;
 function slotWahl(){return '<div class="slots" role="radiogroup" aria-label="Mahlzeit">'+SLOTS.map(function(n,i){return '<button role="radio" aria-checked="'+(i===ESLOT)+'" data-t="eslot" data-n="'+i+'">'+n+'</button>';}).join("")+'</div>';}
 function pZeile(p){var g=p.lg||p.pg||100,w=werteE(p,g);return '<div class="pz2"><button data-t="epick" data-id="'+esc(p.id)+'"><b>'+(p.fav?'<span class="st1">★</span> ':"")+esc(p.n)+'</b><span class="leise">'+(p.m?esc(p.m)+" · ":"")+kg(g)+' '+ein(p)+(p.basis&&!p.lg&&p.pn?" ("+p.pn+")":"")+' · '+w.k+' kcal · '+kg(w.e)+' g Protein</span></button><button class="ic" data-t="eschnell" data-id="'+esc(p.id)+'" aria-label="'+esc(p.n)+' mit '+kg(g)+' '+ein(p)+' eintragen">'+I.plus+'</button></div>';}
 function mahlzeiten(){ // die letzten verschiedenen Mahlzeiten dieser Tageszeit
   var o=[],da={};Object.keys(S&&S.tage||{}).sort().reverse().forEach(function(d){if(d>=ETAG||o.length>=3)return;var l=S.tage[d].filter(function(x){return x.s===ESLOT;});if(l.length<2)return;var k=l.map(function(x){return x.n+x.g;}).sort().join("|");if(da[k])return;da[k]=1;o.push({d:d,l:l});});return o;}
-function norm(s){return s.toLowerCase().replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss").replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u");}
+function norm(s){return s.toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u");}
 function trefferE(){
   var q=ESUCHE.trim(),h="",eig=(S&&S.produkte||[]).slice().sort(function(a,b){return (b.fav||0)-(a.fav||0)||b.z-a.z;});
   if(!q){var m=mahlzeiten();if(m.length)h+='<h3>Mahlzeit wiederholen</h3>'+m.map(function(x){var s=summeE(x.l);return '<div class="pz2"><button data-t="ewieder" data-d="'+x.d+'"><b>'+esc(x.l.map(function(y){return y.n;}).join(", "))+'</b><span class="leise">'+tagName(x.d)+' · '+tz(s.k)+' kcal · '+Math.round(s.e)+' g Protein</span></button><button class="ic" data-t="ewieder" data-d="'+x.d+'" aria-label="Mahlzeit von '+tagName(x.d)+' wiederholen">'+I.wieder+'</button></div>';}).join("");
@@ -420,12 +441,13 @@ function trefferE(){
   var w=norm(q).split(/\s+/),passt=function(p){var n=norm(p.n+" "+(p.m||""));return w.every(function(x){return n.indexOf(x)>=0;});},rang=function(p){return norm(p.n).indexOf(w[0])===0?0:1;};
   var a=eig.filter(passt),b=BASIS.filter(function(p){return passt(p)&&!a.some(function(x){return x.id===p.id;});}).sort(function(x,y){return rang(x)-rang(y)||x.n.length-y.n.length;});
   h+=a.slice(0,15).map(pZeile).join("");if(b.length)h+=(a.length?'<h3>Grundnahrungsmittel</h3>':"")+b.slice(0,15).map(pZeile).join("");
-  if(!a.length&&!b.length)h+='<p class="leise" style="padding:12px 0">Nichts Eigenes gefunden.</p>';
+  var c=q.length>1?pdSuche(q).filter(function(p){return !a.some(function(x){return x.id===p.id;});}):[];if(c.length)h+=(a.length||b.length?'<h3>Produkte</h3>':"")+c.map(pZeile).join("");
+  if(!a.length&&!b.length&&!c.length)h+='<p class="leise" style="padding:12px 0">Nichts Eigenes gefunden.</p>';
   if(EONLINE&&EONLINE.q===q)h+='<h3>Aus der Produktdatenbank</h3>'+EONLINE.l.map(pZeile).join("")+(EONLINE.laedt?'<p class="leise" role="status" style="padding:12px 0">Suche läuft …</p>':EONLINE.fehler?'<p class="leise">'+esc(EONLINE.fehler)+'</p>':EONLINE.l.length?'':'<p class="leise">Kein Treffer mit Nährwerten.</p>');
-  else if(q.length>2)h+='<button class="kn voll" data-t="eonline">„'+esc(q)+'“ in Produkten suchen</button>';
+  else if(q.length>2)h+='<button class="kn voll" data-t="eonline">„'+esc(q)+'“ '+(PDI?"online suchen":"in Produkten suchen")+'</button>';
   return h+'<button class="kn voll" data-t="eeigen">Selbst anlegen</button>';}
 function bEssen(){return '<div class="bk0"><h2>Eintragen</h2><button class="kn" data-t="blattzu2">Fertig</button></div>'+slotWahl()+'<div class="srow"><input class="suche" id="esuche" type="search" maxlength="60" placeholder="Suchen, z. B. Lachs" value="'+esc(ESUCHE)+'" autocomplete="off" enterkeyhint="search"><button class="ic gross" data-t="escan" aria-label="Barcode scannen">'+I.scan+'</button><button class="ic gross" data-t="ekcal" aria-label="Nur Kalorien eintragen">kcal</button></div><div id="etreffer">'+trefferE()+'</div>';}
-function oeffneE(sl){if(sl!=null&&sl>=0)ESLOT=sl;else if(ESLOT==null)ESLOT=slotJetzt();ESUCHE="";EONLINE=null;zeigeBlatt(bEssen);}
+function oeffneE(sl){if(sl!=null&&sl>=0)ESLOT=sl;else if(ESLOT==null)ESLOT=slotJetzt();ESUCHE="";EONLINE=null;zeigeBlatt(bEssen);if(PDI&&!PD)pdLesen().then(function(){if(ESUCHE)mTreffer();}).catch(function(){});}
 /* Blatt: Menge */
 var M=null;
 function menge(p,o){M=Object.assign({p:p,g:kg(o&&o.g||p.lg||p.pg||100),neu:true},o||{});if(o&&o.g)M.g=kg(o.g);zeigeBlatt(bMenge);}
@@ -452,7 +474,7 @@ function bScan(){return '<h2>Barcode scannen</h2><div class="cam"><video id="cam
 var LESER=null;
 function leser(){if(LESER)return LESER;return LESER=new Promise(function(ok,nein){var s=document.createElement("script");s.src="scan/barcode.js";s.onload=ok;s.onerror=function(){nein(new Error("Scanner konnte nicht geladen werden"));};document.head.appendChild(s);}).then(function(){var A=window.BarcodeDetectionAPI;return A.prepareZXingModule({overrides:{locateFile:function(p,v){return /\.wasm$/.test(p)?"scan/zxing_reader.wasm":v+p;}},fireImmediately:true}).then(function(){return new A.BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e"]});});}).catch(function(e){LESER=null;throw e;});}
 function camText(t){var e=$("#camtext");if(e)e.textContent=t;}
-function scannen(){if(ESLOT==null)ESLOT=slotJetzt();zeigeBlatt(bScan);camAus();var c=CAM={};
+function scannen(){if(ESLOT==null)ESLOT=slotJetzt();if(PDI)pdLesen().catch(function(){});zeigeBlatt(bScan);camAus();var c=CAM={};
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camText("Keine Kamera verfügbar. Nummer eintippen oder Foto nehmen.");return;}
   navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(st){
     if(CAM!==c){st.getTracks().forEach(function(t){t.stop();});return;}c.st=st;var v=$("#cam");if(!v){camAus();return;}v.srcObject=st;v.play().catch(function(){});camText("Barcode in den Rahmen halten");
@@ -464,7 +486,9 @@ function pruefziffer(c){if(!/^(\d{8}|\d{12,14})$/.test(c))return false;var s=0,a
 function ausOff(x,code){var n=x.nutriments||{},z=function(k){var v=n[k+"_100g"];return v==null||v===""||isNaN(+v)?null:Math.max(0,+v);},k=z("energy-kcal");if(k==null){var j=z("energy-kj");if(j==null)j=z("energy");if(j!=null)k=j/4.184;}
   var b=Array.isArray(x.brands)?x.brands[0]:(x.brands||"").split(",")[0],pg=+x.serving_quantity||0,p={id:(code||x.code||"").replace(/\D/g,""),n:sauber(x.product_name_de||x.product_name||"").slice(0,80),m:sauber((b||"").replace(/^[a-z]{2}:/,"").replace(/-/g," ")).slice(0,50),k:k==null?null:r1(k),e:z("proteins"),h:z("carbohydrates"),f:z("fat"),pg:pg>0&&pg<=2000?r1(pg):0};
   if(x.product_quantity_unit==="ml")p.ml=1;p.fehlt=!p.n||p.k==null||p.k>950||p.e==null||p.h==null||p.f==null||p.e>100||p.h>100||p.f>100;if(!p.fehlt){p.e=r1(p.e);p.h=r1(p.h);p.f=r1(p.f);var c=4*p.e+4*p.h+9*p.f;p.zweifel=Math.abs(c-p.k)>Math.max(35,p.k*.3);}return p;}
-function gelesen(code){camAus();var alt=produkt(code);if(alt){menge(alt);return;}
+function gelesen(code){camAus();var alt=codes(code).map(produkt).filter(Boolean)[0];if(alt){menge(alt);return;}
+  if(PDI)pdLesen().catch(function(){}).then(function(){var p=pdCode(code);if(p)menge(p);else abfragen(code);});else abfragen(code);}
+function abfragen(code){
   zeigeBlatt(function(){return '<h2>Produkt wird gesucht …</h2><p class="leise">'+esc(code)+'</p><button class="kn voll" data-t="ezurueck">Abbrechen</button>';});var b=B;
   var ab=new AbortController(),uhr=setTimeout(function(){ab.abort();},9000);
   fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields=code,product_name,product_name_de,brands,nutriments,serving_quantity,product_quantity_unit",{signal:ab.signal}).then(function(r){if(r.status!==404&&!r.ok)throw new Error("");return r.json();}).then(function(j){clearTimeout(uhr);if(B!==b)return;var p=j.product&&j.status!==0?ausOff(j.product,code):null;if(p&&!p.fehlt)return menge(p);
@@ -480,10 +504,10 @@ function online(){var q=ESUCHE.trim(),st=EONLINE={q:q,laedt:true,l:[]},w=norm(q)
     if(st.l.length>2||w.length<2)return;return Promise.all(q.split(/\s+/).filter(function(x){return x.length>2;}).slice(0,3).map(function(x){return holJ(sal(x,100)).then(dazu(true),function(){});}));
   }).then(function(){st.laedt=false;if(!gut)st.fehler="Gerade nicht erreichbar. Barcode scannen oder selbst anlegen geht trotzdem.";if(EONLINE===st)mTreffer();});}
 function mTreffer(){var e=$("#etreffer");if(e)e.innerHTML=trefferE();}
-function findeP(id){return produkt(id)||(EONLINE&&EONLINE.l||[]).filter(function(p){return p.id===id;})[0];}
+function findeP(id){return produkt(id)||(EONLINE&&EONLINE.l||[]).filter(function(p){return p.id===id;})[0]||pdCode(id);}
 Object.assign(TU,{
-  nav:function(b){SEITE=b.dataset.n;leg("seite",SEITE);F=null;if(SEITE==="essen"){ETAG=tag();ESLOT=null;ladeE();}male();scrollTo(0,0);},
-  emodus:function(b){E.emodus=b.dataset.n;leg("einst",E);male();},
+  nav:function(b){SEITE=b.dataset.n;leg("seite",SEITE);F=null;if(SEITE==="essen"){ETAG=tag();ESLOT=null;ladeE();pdPruefen();}else PD=null;male();scrollTo(0,0);},
+  pdholen:pdHolen,emodus:function(b){E.emodus=b.dataset.n;leg("einst",E);male();},
   freischalten:function(b){b.disabled=true;EFEHLER="";try{anmelden().then(function(){return ladeE();}).then(male,function(e){EFEHLER=fehlerText(e);male();});}catch(e){toast(e.message);}},
   etag:function(b){var d=tagPlus(ETAG,+b.dataset.n);if(d>tag()||d<tagPlus(tag(),-59))return;ETAG=d;male();},
   eplus:function(b){if(+b.dataset.n<0)ESLOT=null;oeffneE(+b.dataset.n);},eslot:function(b){ESLOT=+b.dataset.n;if(B===bKcal){document.querySelectorAll(".blatt .slots [role=radio]").forEach(function(x){x.setAttribute("aria-checked",x===b);});return;}male();},
@@ -514,7 +538,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;if(e.t
 document.addEventListener("visibilitychange",function(){if(document.hidden){camAus();if(WANAUS&&WANAUS===WSIG)WSIG=0;WANAUS=0;wecker();}else{if(SEITE==="essen"&&ETAG!==tag()&&hol("etagtag")!==tag()){ETAG=tag();ESLOT=null;if(!B)male();}leg("etagtag",tag());if(B===bScan)scannen();ladeE();}});
 addEventListener("online",function(){ladeE();});
 if(E.meldung&&AN&&"serviceWorker" in navigator)aboHolen(true).then(function(s){if(!s||Notification.permission!=="granted"){E.meldung=false;leg("einst",E);}}).catch(function(){});
-leg("etagtag",tag());
+leg("etagtag",tag());if(SEITE==="essen")pdPruefen();
 
 document.addEventListener("click",function(e){
   var k=e.target.closest("[data-k]");if(k){taste(k.dataset.k);return;}
