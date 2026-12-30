@@ -116,7 +116,7 @@ h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:
 .gtk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .gtz{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-top:1px solid var(--linie)}.gtz span.leise{display:block}
 .gtz>i{width:28px;height:28px;border-radius:999px;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center}.gtz>i svg{width:16px;height:16px;stroke:#04130a;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}.gtz>i.ja{background:var(--gut);border-color:var(--gut)}.gtz>i.ja svg{visibility:visible}
-.gtz .kn{min-height:44px;font-size:14px;padding:0 12px}.gtz .kn[aria-pressed=true]{background:var(--akt-fl);color:#a9c1ff}
+.gtz.alk>i{visibility:hidden}.gtz .kn{min-height:44px;font-size:14px;padding:0 12px}.gtz .kn[aria-pressed=true]{background:var(--akt-fl);color:#a9c1ff}
 .gtw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;border-top:1px solid var(--linie);padding-top:8px}.gtw button{display:grid;justify-items:center;align-content:center;gap:6px;min-height:60px;border-radius:12px;font-size:12px;color:var(--leise)}.gtw button:disabled{opacity:.4;cursor:default}
 .gtw i{width:20px;height:20px;border-radius:999px;border:2px solid rgba(255,255,255,.25)}.gtw .g i{background:var(--gut);border-color:var(--gut)}.gtw [aria-pressed=true]{background:var(--feld);color:var(--text)}
 </style>
@@ -127,7 +127,7 @@ h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:
 <div id="toast" class="toast" role="status"></div>
 <script>
 "use strict";
-var VER="13",API="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/kraft";
+var VER="14",API="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/kraft";
 var GRUPPEN=[["push","Push"],["pull","Pull"],["beine","Beine"]],GNAME={push:"Push",pull:"Pull",beine:"Beine"};
 var GRUND=["Bank flach","Schrägbank KH","Military press","HSPU","Pulldowns breit","Iso lateral row untergriff","Pulldowns eng untergriff","Squats","RDL"];
 var START={push:["Bank flach","Schrägbank KH","Cable Fly","Military press","Gerät seitheben","Dips","Cable Trizepsseil"],pull:["Pulldowns breit","Iso lateral row untergriff","Pulldowns eng untergriff","Reverse butterfly","Bizeps curls Hammer sitzen","Preacher"],beine:["Squats","RDL","Beinstrecker","Beincurl"]};
@@ -423,12 +423,16 @@ function vMehr(a,z){if(!a.length)return "";var h='<div class="mehr"><button clas
     return '<div class="mz3"><span>'+m[1]+'</span><b class="'+(gut?"auf":zuviel?"ab":"")+'">'+(n===a.length?"–":(n?"ab ":"")+kg(m[0]==="sa"?r1(su):Math.round(su))+" g")+'</b><span class="leise">'+(ri||"inkl. Obst, Milch")+'</span></div>';}).join("");
   var l=Object.keys(luecke).length;return h+'<p class="leise klein">'+(l?"Bei "+l+" von "+a.length+" Einträgen fehlen Angaben, die echten Werte liegen höher. ":"")+'Richtwerte der DGE für Erwachsene.</p></div>';}
 /* Guter Tag: Essen im Rahmen und Training oder Ruhetag. Die Regel rechnet der Server (gute_tage), das Handy ergaenzt nur, was gerade eingetragen wurde */
-var API3="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/heute",G=hol("gut",null),RQ=hol("ruhewarte",{}),GTAG=null,GLAEDT=false,GSENDET=false;
+var API3="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/heute",G=hol("gut",null),RQ=hol("ruhewarte",{}),TQ=hol("trinkwarte",{}),TSENDET=false,GTAG=null,GLAEDT=false,GSENDET=false;
 function netz3(b){return fetch(API3,{method:b?"POST":"GET",headers:Object.assign({"x-geraet":geraet()},b?{"Content-Type":"application/json"}:{}),body:b?JSON.stringify(b):undefined,cache:"no-store"}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.fehler||"Fehler "+r.status);e.fest=r.status===400;throw e;}return j;});});}
 function sendeR(){var d=Object.keys(RQ)[0];if(!d||GSENDET||!AN)return Promise.resolve();GSENDET=true;var an=RQ[d];
   function fertig(){if(RQ[d]===an)delete RQ[d];leg("ruhewarte",RQ);GSENDET=false;}
   return netz3({ruhetag:{d:d,an:an}}).then(function(){fertig();if(G){G.marken=(G.marken||[]).filter(function(x){return x!==d;}).concat(an?[d]:[]);leg("gut",G);}return sendeR();},function(e){if(e.fest){fertig();toast("Ruhetag abgelehnt: "+e.message);return sendeR();}GSENDET=false;throw e;});}
-function ladeG(){if(!AN||GLAEDT)return Promise.resolve();GLAEDT=true;return sendeR().then(function(){return netz3();}).then(function(v){G=v;leg("gut",v);}).catch(function(){}).then(function(){GLAEDT=false;if(SEITE==="start"&&!B)male();});}
+function sendeT(){var d=Object.keys(TQ)[0];if(!d||TSENDET||!AN)return Promise.resolve();TSENDET=true;var an=TQ[d];
+  function fertig(){if(TQ[d]===an)delete TQ[d];leg("trinkwarte",TQ);TSENDET=false;}
+  return netz3({trinktag:{d:d,an:an}}).then(function(){fertig();if(G){G.alk=(G.alk||[]).filter(function(x){return x!==d;}).concat(an?[d]:[]);leg("gut",G);}return sendeT();},function(e){if(e.fest){fertig();toast("Eintrag abgelehnt: "+e.message);return sendeT();}TSENDET=false;throw e;});}
+function gAlk(d){return TQ[d]!=null?TQ[d]:!!(G&&(G.alk||[]).indexOf(d)>=0);}
+function ladeG(){if(!AN||GLAEDT)return Promise.resolve();GLAEDT=true;return sendeR().then(sendeT).then(function(){return netz3();}).then(function(v){G=v;leg("gut",v);}).catch(function(){}).then(function(){GLAEDT=false;if(SEITE==="start"&&!B)male();});}
 function gMarke(d){return RQ[d]!=null?RQ[d]:!!(G&&(G.marken||[]).indexOf(d)>=0);}
 function gSport(d){var x=G&&G.tage.filter(function(t){return t.d===d;})[0];return !!(x&&x.sp)||einheiten().some(function(e){return e.d===d;});}
 function gRuhe(d){if(!gMarke(d)||gSport(d))return false;var n=0;for(var x=montag(alsDatum(d));x<d;x=tagPlus(x,1))if(gMarke(x)&&!gSport(x))n++;return n<(G?G.regel.ruhe:2);}
@@ -440,10 +444,12 @@ function vGut(){
   for(var i=0;i<7;i++){x=tagPlus(mo,i);if(x<=h&&gTag(x).g)wo++;if(x!==d&&gMarke(x)&&!gSport(x))frei++;}
   var a=0,n=0;for(x=j+"-01-01";x<=h;x=tagPlus(x,1)){var g=gTag(x).g;if(x<h||g){n++;if(g)a++;}}
   var ess=t.k==null?"noch nichts eingetragen":tz(t.k)+" kcal, "+Math.round(t.e||0)+" g Protein",mark=gMarke(d)&&!t.sp;
+  var am=0;for(x=d.slice(0,7)+"-01";x<=h&&x.slice(0,7)===d.slice(0,7);x=tagPlus(x,1))if(gAlk(x))am++;
   function zl(ja,titel,text,knopf){return '<div class="gtz"><i class="'+(ja?"ja":"")+'" role="img" aria-label="'+(ja?"erfüllt":"offen")+'">'+I.haken+'</i><span><b>'+titel+'</b><span class="leise">'+text+'</span></span>'+(knopf||"")+'</div>';}
   return '<section class="karte zw"><div class="gtk"><h2>'+(t.g?"Guter Tag ✓":d===h?"Heute":tagName(d))+'</h2><span class="leise">'+(t.g&&d!==h?tagName(d):"")+'</span></div>'
     +zl(t.es,"Essen",ess+'<br>Ziel: '+tz(r.mn)+' bis '+tz(r.mx)+' kcal, ab '+r.ew+' g')
     +zl(t.sp||t.ru,"Bewegung",t.sp?"Training gemacht":t.ru?"Ruhetag, zählt mit":mark?"Schon "+r.ruhe+" Ruhetage diese Woche":"Training oder Ruhetag",t.sp?"":'<button class="kn" data-t="gruhe" data-d="'+d+'" aria-pressed="'+mark+'"'+(!mark&&frei>=r.ruhe?" disabled":"")+'>Ruhetag</button>')
+    +'<div class="gtz alk"><i class="" aria-hidden="true"></i><span><b>Alkohol</b><span class="leise">'+(am===1?"1 Tag":am+" Tage")+' diesen Monat, höchstens 2</span></span><button class="kn" data-t="galk" data-d="'+d+'" aria-pressed="'+gAlk(d)+'">Getrunken</button></div>'
     +'<div class="gtw">'+[0,1,2,3,4,5,6].map(function(i){var y=tagPlus(mo,i),z=y>h,g=!z&&gTag(y).g;return '<button data-t="gtag" data-d="'+y+'" class="'+(g?"g":"")+'" aria-pressed="'+(y===d)+'"'+(z?" disabled":"")+' aria-label="'+schoen(y)+(g?", guter Tag":"")+'"><i></i>'+["Mo","Di","Mi","Do","Fr","Sa","So"][i]+'</button>';}).join("")+'</div>'
     +'<p class="leise" style="margin-top:8px">'+(wo===1?"1 guter Tag":wo+" gute Tage")+' diese Woche, 5 bis 6 reichen.'+(+j>=2027&&n?'<br>'+j+': '+Math.round(a/n*100)+' % ('+a+' von '+n+(n===1?' Tag':' Tagen')+'), Ziel 80 %.':"")+'</p></section>';}
 /* Tagesbilanz: Bogen mit 270 Grad, links/Mitte/rechts und drei Balken; Umschalter Verzehrt/Übrig */
@@ -567,6 +573,7 @@ function mTreffer(){var e=$("#etreffer");if(e)e.innerHTML=trefferE();}
 function findeP(id){return produkt(id)||(EONLINE&&EONLINE.l||[]).filter(function(p){return p.id===id;})[0]||pdCode(id);}
 Object.assign(TU,{
   gtag:function(b){GTAG=b.dataset.d===tag()?null:b.dataset.d;male();},
+  galk:function(b){var d=b.dataset.d;TQ[d]=!gAlk(d);if(!leg("trinkwarte",TQ))toast("Achtung: Speicher auf dem Handy ist voll");male();sendeT().then(ladeG).catch(function(){toast("Wird gesendet, sobald du Verbindung hast");});},
   gruhe:function(b){var d=b.dataset.d;RQ[d]=!gMarke(d);if(!leg("ruhewarte",RQ))toast("Achtung: Speicher auf dem Handy ist voll");male();sendeR().then(ladeG).catch(function(){toast("Wird gesendet, sobald du Verbindung hast");});},
   nav:function(b){SEITE=b.dataset.n;leg("seite",SEITE);F=null;if(SEITE==="start"){GTAG=null;ladeG();}if(SEITE==="essen"){ETAG=tag();ESLOT=null;ladeE();pdPruefen();}else{PD=null;if(SEITE==="kaffee")ladeE();}male();scrollTo(0,0);},
   pdholen:pdHolen,emodus:function(b){E.emodus=b.dataset.n;leg("einst",E);male();},
