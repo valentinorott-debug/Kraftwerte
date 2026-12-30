@@ -112,6 +112,13 @@ h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:
 .kzwei{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.kzwei .kn{margin:0;padding:0 8px}.kh{margin:24px 0 4px;font-size:16px}.kaf .liste{min-height:48px}
 .kwo{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:144px;align-items:end;margin-top:12px}.kwo div{display:grid;justify-items:center;align-content:end}.kwo span{font-size:14px;font-weight:600}.kwo div i{display:block;width:100%;max-width:32px;border-radius:6px 6px 0 0;background:var(--akt)}.kwo div i.sp{background:var(--schlecht)}.kwo em{font-style:normal;font-size:12px;line-height:24px;color:var(--leise)}.kwo .lim{position:absolute;left:0;right:0;border-top:1px dashed var(--leise);opacity:.6}
 .kst{display:grid;grid-template-columns:1fr 44px 40px 44px;align-items:center;gap:8px;margin-top:16px;text-align:center}.kst span{text-align:left}.kst b{font-size:20px}.kst .ic{font-size:22px}
+/* Version 13: guter Tag */
+.gtk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.gtz{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-top:1px solid var(--linie)}.gtz span.leise{display:block}
+.gtz>i{width:28px;height:28px;border-radius:999px;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center}.gtz>i svg{width:16px;height:16px;stroke:#04130a;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}.gtz>i.ja{background:var(--gut);border-color:var(--gut)}.gtz>i.ja svg{visibility:visible}
+.gtz .kn{min-height:44px;font-size:14px;padding:0 12px}.gtz .kn[aria-pressed=true]{background:var(--akt-fl);color:#a9c1ff}
+.gtw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;border-top:1px solid var(--linie);padding-top:8px}.gtw button{display:grid;justify-items:center;align-content:center;gap:6px;min-height:60px;border-radius:12px;font-size:12px;color:var(--leise)}.gtw button:disabled{opacity:.4;cursor:default}
+.gtw i{width:20px;height:20px;border-radius:999px;border:2px solid rgba(255,255,255,.25)}.gtw .g i{background:var(--gut);border-color:var(--gut)}.gtw [aria-pressed=true]{background:var(--feld);color:var(--text)}
 </style>
 </head>
 <body>
@@ -120,7 +127,7 @@ h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:
 <div id="toast" class="toast" role="status"></div>
 <script>
 "use strict";
-var VER="12",API="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/kraft";
+var VER="13",API="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/kraft";
 var GRUPPEN=[["push","Push"],["pull","Pull"],["beine","Beine"]],GNAME={push:"Push",pull:"Pull",beine:"Beine"};
 var GRUND=["Bank flach","Schrägbank KH","Military press","HSPU","Pulldowns breit","Iso lateral row untergriff","Pulldowns eng untergriff","Squats","RDL"];
 var START={push:["Bank flach","Schrägbank KH","Cable Fly","Military press","Gerät seitheben","Dips","Cable Trizepsseil"],pull:["Pulldowns breit","Iso lateral row untergriff","Pulldowns eng untergriff","Reverse butterfly","Bizeps curls Hammer sitzen","Preacher"],beine:["Squats","RDL","Beinstrecker","Beincurl"]};
@@ -214,6 +221,7 @@ function vor(d){var t=Math.round((alsDatum(tag())-alsDatum(d))/864e5);return t<=
 function vStart(){
   var h='<div class="seite mitnav"><div class="kopf"><h1>Training</h1><span class="leise">KW '+kw(new Date())+' · '+schoen(tag())+'</span></div>';
   if(!D)return h+(FEHLER?'<div class="karte hin warn zw"><b>Laden fehlgeschlagen</b><span>'+esc(FEHLER==="Load failed"||FEHLER==="Failed to fetch"?"Keine Verbindung.":FEHLER)+'</span><button class="kn haupt" data-t="laden">Erneut versuchen</button></div>':'<p class="leise zw" role="status">Trainingsdaten werden geladen …</p>')+'</div>'+leisteUnten();
+  if(!T)h+=vGut();
   if(T){var ok=0,al=0;T.ueb.forEach(function(u){u.saetze.forEach(function(s){al++;if(s.ok)ok++;});});h+='<div class="karte hin zw"><div><h2>'+(T.edit?"Bearbeitung offen: ":T.start?"Läuft gerade: ":"Vorbereitet: ")+GNAME[T.g]+'</h2><span>'+ok+' von '+al+' Sätzen erledigt'+(T.start&&!T.edit?' · <span data-uhr></span>':"")+'</span></div><div class="reihe"><button class="kn haupt" data-t="weiter">Weiter</button><button class="kn rot" data-t="verwerfen">Verwerfen</button></div></div>';}
   if(Q.length){var f=Q[0].fehler;h+='<div class="karte hin warn zw"><div><b>'+(f?"Speichern abgelehnt":"Wartet auf Verbindung")+'</b><br>'+(f?esc(f)+". Deine Eingaben sind noch auf dem Handy.":(Q.length===1?"1 Änderung ist":Q.length+" Änderungen sind")+" sicher auf dem Handy und wird automatisch gesendet.".replace("wird",Q.length===1?"wird":"werden"))+'</div><div class="reihe"><button class="kn" data-t="laden">Jetzt senden</button>'+(f&&Q[0].einheit&&!T?'<button class="kn" data-t="qedit">Bearbeiten</button>':"")+(f?'<button class="kn rot" data-t="qweg">Verwerfen</button>':"")+'</div></div>';}
   else if(FEHLER)h+='<p class="leise" role="status" style="margin-top:12px">Offline: Du siehst den letzten Stand. Trainieren geht trotzdem.</p>';
@@ -414,6 +422,30 @@ function vMehr(a,z){if(!a.length)return "";var h='<div class="mehr"><button clas
   h+=MEHR.map(function(m){var n=0,su=a.reduce(function(s,x){if(x[m[0]]==null){n++;luecke[x.id]=1;return s;}return s+x[m[0]];},0),max=m[0]==="gf"?Math.round(z.k*.1/9):m[2],ri=m[0]==="gf"?m[3]+max+" g":m[3],gut=m[0]==="ba"?su>=max:null,zuviel=(m[0]==="sa"||m[0]==="gf")&&su>max;
     return '<div class="mz3"><span>'+m[1]+'</span><b class="'+(gut?"auf":zuviel?"ab":"")+'">'+(n===a.length?"–":(n?"ab ":"")+kg(m[0]==="sa"?r1(su):Math.round(su))+" g")+'</b><span class="leise">'+(ri||"inkl. Obst, Milch")+'</span></div>';}).join("");
   var l=Object.keys(luecke).length;return h+'<p class="leise klein">'+(l?"Bei "+l+" von "+a.length+" Einträgen fehlen Angaben, die echten Werte liegen höher. ":"")+'Richtwerte der DGE für Erwachsene.</p></div>';}
+/* Guter Tag: Essen im Rahmen und Training oder Ruhetag. Die Regel rechnet der Server (gute_tage), das Handy ergaenzt nur, was gerade eingetragen wurde */
+var API3="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/heute",G=hol("gut",null),RQ=hol("ruhewarte",{}),GTAG=null,GLAEDT=false,GSENDET=false;
+function netz3(b){return fetch(API3,{method:b?"POST":"GET",headers:Object.assign({"x-geraet":geraet()},b?{"Content-Type":"application/json"}:{}),body:b?JSON.stringify(b):undefined,cache:"no-store"}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.fehler||"Fehler "+r.status);e.fest=r.status===400;throw e;}return j;});});}
+function sendeR(){var d=Object.keys(RQ)[0];if(!d||GSENDET||!AN)return Promise.resolve();GSENDET=true;var an=RQ[d];
+  function fertig(){if(RQ[d]===an)delete RQ[d];leg("ruhewarte",RQ);GSENDET=false;}
+  return netz3({ruhetag:{d:d,an:an}}).then(function(){fertig();if(G){G.marken=(G.marken||[]).filter(function(x){return x!==d;}).concat(an?[d]:[]);leg("gut",G);}return sendeR();},function(e){if(e.fest){fertig();toast("Ruhetag abgelehnt: "+e.message);return sendeR();}GSENDET=false;throw e;});}
+function ladeG(){if(!AN||GLAEDT)return Promise.resolve();GLAEDT=true;return sendeR().then(function(){return netz3();}).then(function(v){G=v;leg("gut",v);}).catch(function(){}).then(function(){GLAEDT=false;if(SEITE==="start"&&!B)male();});}
+function gMarke(d){return RQ[d]!=null?RQ[d]:!!(G&&(G.marken||[]).indexOf(d)>=0);}
+function gSport(d){var x=G&&G.tage.filter(function(t){return t.d===d;})[0];return !!(x&&x.sp)||einheiten().some(function(e){return e.d===d;});}
+function gRuhe(d){if(!gMarke(d)||gSport(d))return false;var n=0;for(var x=montag(alsDatum(d));x<d;x=tagPlus(x,1))if(gMarke(x)&&!gSport(x))n++;return n<(G?G.regel.ruhe:2);}
+function gTag(d){var r=G.regel,x=G.tage.filter(function(t){return t.d===d;})[0]||{},l=S&&S.tage&&S.tage[d]||[],su=l.length?summeE(l):null,k=su?su.k:x.k,e=su?su.e:x.e,es=k!=null&&k>=r.mn&&k<=r.mx&&(e||0)>=r.ew,sp=gSport(d),ru=gRuhe(d);return {k:k,e:e,es:es,sp:sp,ru:ru,g:es&&(sp||ru)};}
+function vGut(){
+  if(!AN)return '<div class="karte zw"><h2>Guter Tag</h2><p class="leise" style="margin-top:4px">Schalte zuerst dieses iPhone unter „Ernährung“ frei. Dann siehst du hier deine 80 %.</p></div>';
+  if(!G)return '<div class="karte zw"><h2>Guter Tag</h2><p class="leise" role="status" style="margin-top:4px">Wird geladen, sobald du Verbindung hast.</p></div>';
+  var h=tag(),mo=montag(new Date()),d=GTAG&&GTAG>=mo&&GTAG<=h?GTAG:h,t=gTag(d),r=G.regel,j=h.slice(0,4),wo=0,frei=0,x;
+  for(var i=0;i<7;i++){x=tagPlus(mo,i);if(x<=h&&gTag(x).g)wo++;if(x!==d&&gMarke(x)&&!gSport(x))frei++;}
+  var a=0,n=0;for(x=j+"-01-01";x<=h;x=tagPlus(x,1)){var g=gTag(x).g;if(x<h||g){n++;if(g)a++;}}
+  var ess=t.k==null?"noch nichts eingetragen":tz(t.k)+" kcal, "+Math.round(t.e||0)+" g Protein",mark=gMarke(d)&&!t.sp;
+  function zl(ja,titel,text,knopf){return '<div class="gtz"><i class="'+(ja?"ja":"")+'" role="img" aria-label="'+(ja?"erfüllt":"offen")+'">'+I.haken+'</i><span><b>'+titel+'</b><span class="leise">'+text+'</span></span>'+(knopf||"")+'</div>';}
+  return '<section class="karte zw"><div class="gtk"><h2>'+(t.g?"Guter Tag ✓":d===h?"Heute":tagName(d))+'</h2><span class="leise">'+(t.g&&d!==h?tagName(d):"")+'</span></div>'
+    +zl(t.es,"Essen",ess+'<br>Ziel: '+tz(r.mn)+' bis '+tz(r.mx)+' kcal, ab '+r.ew+' g')
+    +zl(t.sp||t.ru,"Bewegung",t.sp?"Training gemacht":t.ru?"Ruhetag, zählt mit":mark?"Schon "+r.ruhe+" Ruhetage diese Woche":"Training oder Ruhetag",t.sp?"":'<button class="kn" data-t="gruhe" data-d="'+d+'" aria-pressed="'+mark+'"'+(!mark&&frei>=r.ruhe?" disabled":"")+'>Ruhetag</button>')
+    +'<div class="gtw">'+[0,1,2,3,4,5,6].map(function(i){var y=tagPlus(mo,i),z=y>h,g=!z&&gTag(y).g;return '<button data-t="gtag" data-d="'+y+'" class="'+(g?"g":"")+'" aria-pressed="'+(y===d)+'"'+(z?" disabled":"")+' aria-label="'+schoen(y)+(g?", guter Tag":"")+'"><i></i>'+["Mo","Di","Mi","Do","Fr","Sa","So"][i]+'</button>';}).join("")+'</div>'
+    +'<p class="leise" style="margin-top:8px">'+(wo===1?"1 guter Tag":wo+" gute Tage")+' diese Woche, 5 bis 6 reichen.'+(+j>=2027&&n?'<br>'+j+': '+Math.round(a/n*100)+' % ('+a+' von '+n+(n===1?' Tag':' Tagen')+'), Ziel 80 %.':"")+'</p></section>';}
 /* Tagesbilanz: Bogen mit 270 Grad, links/Mitte/rechts und drei Balken; Umschalter Verzehrt/Übrig */
 function vBilanz(s,z){var ue=E.emodus==="uebrig",rest=z.k-s.k,dr=rest<0,q=Math.max(0,Math.min(1,(ue?rest:s.k)/z.k)),R=88,U=2*Math.PI*R,L=U*.75,RT=[tz(Math.abs(rest)),dr?"Drüber":"Übrig"],VZ=[tz(s.k),"Verzehrt"],mi=ue?RT:VZ,li=ue?VZ:RT;
   function bogen(l,f){return '<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="'+f+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+l.toFixed(1)+' '+(U+10).toFixed(1)+'" transform="rotate(135 100 100)"/>';}
@@ -534,9 +566,11 @@ function online(){var q=ESUCHE.trim(),st=EONLINE={q:q,laedt:true,l:[]},w=norm(q)
 function mTreffer(){var e=$("#etreffer");if(e)e.innerHTML=trefferE();}
 function findeP(id){return produkt(id)||(EONLINE&&EONLINE.l||[]).filter(function(p){return p.id===id;})[0]||pdCode(id);}
 Object.assign(TU,{
-  nav:function(b){SEITE=b.dataset.n;leg("seite",SEITE);F=null;if(SEITE==="essen"){ETAG=tag();ESLOT=null;ladeE();pdPruefen();}else{PD=null;if(SEITE==="kaffee")ladeE();}male();scrollTo(0,0);},
+  gtag:function(b){GTAG=b.dataset.d===tag()?null:b.dataset.d;male();},
+  gruhe:function(b){var d=b.dataset.d;RQ[d]=!gMarke(d);if(!leg("ruhewarte",RQ))toast("Achtung: Speicher auf dem Handy ist voll");male();sendeR().then(ladeG).catch(function(){toast("Wird gesendet, sobald du Verbindung hast");});},
+  nav:function(b){SEITE=b.dataset.n;leg("seite",SEITE);F=null;if(SEITE==="start"){GTAG=null;ladeG();}if(SEITE==="essen"){ETAG=tag();ESLOT=null;ladeE();pdPruefen();}else{PD=null;if(SEITE==="kaffee")ladeE();}male();scrollTo(0,0);},
   pdholen:pdHolen,emodus:function(b){E.emodus=b.dataset.n;leg("einst",E);male();},
-  freischalten:function(b){b.disabled=true;EFEHLER="";try{anmelden().then(function(){return ladeE();}).then(male,function(e){EFEHLER=fehlerText(e);male();});}catch(e){toast(e.message);}},
+  freischalten:function(b){b.disabled=true;EFEHLER="";try{anmelden().then(function(){return ladeE();}).then(function(){ladeG();}).then(male,function(e){EFEHLER=fehlerText(e);male();});}catch(e){toast(e.message);}},
   etag:function(b){var d=tagPlus(ETAG,+b.dataset.n);if(d>tag()||d<tagPlus(tag(),-59))return;ETAG=d;male();},
   eplus:function(b){if(+b.dataset.n<0)ESLOT=null;oeffneE(+b.dataset.n);},eslot:function(b){ESLOT=+b.dataset.n;if(B===bKcal){document.querySelectorAll(".blatt .slots [role=radio]").forEach(function(x){x.setAttribute("aria-checked",x===b);});return;}male();},
   epick:function(b){menge(findeP(b.dataset.id));},eschnell:function(b){var p=findeP(b.dataset.id);trageEin(p,p.lg||p.pg||100);b.innerHTML=I.haken;b.classList.add("ja");},
@@ -610,13 +644,13 @@ document.addEventListener("click",function(e){
   if(TU[b.dataset.t])TU[b.dataset.t](b,i,j);});
 document.addEventListener("input",function(e){if(e.target.id==="suche"){SUCHE=e.target.value;treffer();}if(e.target.id==="ueber")UEBERNEHMEN=e.target.checked;});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(B||F)){F=null;TU.blattzu2();return;}if(F&&!B){var m={Backspace:"weg",Enter:"weiter",".":",",Tab:"weiter"}[e.key]||e.key;if(/^[0-9,+-]$|^weg$|^weiter$/.test(m)){e.preventDefault();taste(m);}}});
-document.addEventListener("visibilitychange",function(){if(!document.hidden){wach();tick();if(Q.length||SEITE==="start")laden();}});
-addEventListener("online",function(){laden();});
+document.addEventListener("visibilitychange",function(){if(!document.hidden){wach();tick();if(Q.length||SEITE==="start")laden();ladeG();}});
+addEventListener("online",function(){laden();ladeG();});
 setInterval(tick,250);
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
 // Neue Version holen, laufendes Training bleibt erhalten
 fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){t=t.trim();if(/^\d+$/.test(t)&&+t>+VER&&location.search!=="?v="+t)location.replace("?v="+t);}).catch(function(){});
-male();laden();ladeE();
+male();laden();ladeE();ladeG();
 </script>
 </body>
 </html>
