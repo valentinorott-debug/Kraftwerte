@@ -80,7 +80,7 @@ h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Version 8 */
 .mitnav{padding-bottom:calc(var(--unten) + 104px)}.mitnav.ess{padding-bottom:calc(var(--unten) + 176px)}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:1fr 1fr 1fr;background:#101218;border-top:1px solid var(--linie);padding:4px 16px calc(var(--unten) + 4px)}.nav button{display:grid;justify-items:center;gap:2px;min-height:52px;align-content:center;font-size:12px;font-weight:600;color:var(--leise)}.nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nav [aria-current=true]{color:#a9c1ff}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#101218;border-top:1px solid var(--linie);padding:4px 8px calc(var(--unten) + 4px)}.nav button{display:grid;justify-items:center;gap:2px;min-height:52px;align-content:center;font-size:12px;font-weight:600;color:var(--leise)}.nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nav [aria-current=true]{color:#a9c1ff}
 .edock{position:fixed;left:0;right:0;bottom:calc(var(--unten) + 61px);z-index:8;padding:12px 16px;background:linear-gradient(transparent,var(--bg) 40%)}.edock>div{max-width:528px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
 .zl.jetzt{box-shadow:inset 3px 0 0 var(--akt)}
 .notiz{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;text-align:left;color:var(--text)}.notiz svg{width:16px;height:16px;flex:none;stroke:var(--leise);fill:none;stroke-width:2;stroke-linejoin:round}.notiz span{overflow-wrap:anywhere;min-width:0}
@@ -113,12 +113,15 @@ h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:
 .kwo{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:144px;align-items:end;margin-top:12px}.kwo div{display:grid;justify-items:center;align-content:end}.kwo span{font-size:14px;font-weight:600}.kwo div i{display:block;width:100%;max-width:32px;border-radius:6px 6px 0 0;background:var(--akt)}.kwo div i.sp{background:var(--schlecht)}.kwo em{font-style:normal;font-size:12px;line-height:24px;color:var(--leise)}.kwo .lim{position:absolute;left:0;right:0;border-top:1px dashed var(--leise);opacity:.6}
 .kst{display:grid;grid-template-columns:1fr 44px 40px 44px;align-items:center;gap:8px;margin-top:16px;text-align:center}.kst span{text-align:left}.kst b{font-size:20px}.kst .ic{font-size:22px}
 /* Version 13: guter Tag */
-.gtk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .gtz{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-top:1px solid var(--linie)}.gtz span.leise{display:block}
 .gtz>i{width:28px;height:28px;border-radius:999px;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center}.gtz>i svg{width:16px;height:16px;stroke:#04130a;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}.gtz>i.ja{background:var(--gut);border-color:var(--gut)}.gtz>i.ja svg{visibility:visible}
-.gtz.alk>i{visibility:hidden}.gtz .kn{min-height:44px;font-size:14px;padding:0 12px}.gtz .kn[aria-pressed=true]{background:var(--akt-fl);color:#a9c1ff}
-.gtw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;border-top:1px solid var(--linie);padding-top:8px}.gtw button{display:grid;justify-items:center;align-content:center;gap:6px;min-height:60px;border-radius:12px;font-size:12px;color:var(--leise)}.gtw button:disabled{opacity:.4;cursor:default}
-.gtw i{width:20px;height:20px;border-radius:999px;border:2px solid rgba(255,255,255,.25)}.gtw .g i{background:var(--gut);border-color:var(--gut)}.gtw [aria-pressed=true]{background:var(--feld);color:var(--text)}
+.gtz .kn{min-height:44px;font-size:14px;padding:0 12px}.gtz .kn[aria-pressed=true]{background:var(--akt-fl);color:#a9c1ff}
+.mitwoche{padding-top:0}.woche{position:sticky;top:0;z-index:5;margin:0 -16px 12px;padding:calc(env(safe-area-inset-top) + 6px) 12px 6px;background:var(--bg);border-bottom:1px solid var(--linie);display:grid;grid-template-columns:repeat(7,1fr)}
+.woche button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;font-size:12px;font-weight:600;color:var(--leise)}.woche button:disabled{opacity:.45;cursor:default}.woche .h{color:var(--text)}
+.woche i{width:18px;height:18px;border-radius:999px;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;flex:none}.woche .h i{border-color:var(--akt)}.woche .g i{background:var(--gut);border-color:var(--gut)}.woche svg{width:12px;height:12px;stroke:#04130a;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+/* Version 15: Alkohol */
+.zweier{grid-template-columns:1fr 1fr!important;margin-top:12px}.azahl{display:grid;justify-items:center;margin:24px 0 8px;color:var(--leise)}.azahl b{font-size:64px;line-height:1;letter-spacing:-.03em}.azahl span{margin-top:4px;font-size:16px}
+.aplus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.aplus button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:128px;border-radius:20px;background:var(--karte);border:1px solid var(--linie);font-size:12px;color:var(--leise)}.aplus button:active{background:var(--feld)}.aplus svg{width:32px;height:32px;stroke:var(--akt);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}.aplus b{font-size:16px}
 </style>
 </head>
 <body>
@@ -127,7 +130,7 @@ h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:
 <div id="toast" class="toast" role="status"></div>
 <script>
 "use strict";
-var VER="14",API="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/kraft";
+var VER="15",API="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/kraft";
 var GRUPPEN=[["push","Push"],["pull","Pull"],["beine","Beine"]],GNAME={push:"Push",pull:"Pull",beine:"Beine"};
 var GRUND=["Bank flach","Schrägbank KH","Military press","HSPU","Pulldowns breit","Iso lateral row untergriff","Pulldowns eng untergriff","Squats","RDL"];
 var START={push:["Bank flach","Schrägbank KH","Cable Fly","Military press","Gerät seitheben","Dips","Cable Trizepsseil"],pull:["Pulldowns breit","Iso lateral row untergriff","Pulldowns eng untergriff","Reverse butterfly","Bizeps curls Hammer sitzen","Preacher"],beine:["Squats","RDL","Beinstrecker","Beincurl"]};
@@ -139,7 +142,7 @@ var I={haken:'<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>',mehr:'<
 function hol(k,s){try{var v=JSON.parse(localStorage.getItem("k6_"+k)||"null");return v==null?s:v;}catch(e){return s;}}
 function leg(k,v){try{if(v==null)localStorage.removeItem("k6_"+k);else localStorage.setItem("k6_"+k,JSON.stringify(v));return true;}catch(e){return false;}}
 var D=hol("daten",null),T=hol("training",null),Q=hol("warte",[]),E=hol("einst",{ton:true}),B=null,F=null,FEHLER="",LAEDT=false,SENDET=false;
-var SEITE=T&&T.start&&!T.edit?"training":["essen","kaffee"].indexOf(hol("seite","start"))>=0?hol("seite","start"):"start";
+var SEITE=T&&T.start&&!T.edit?"training":["essen","kaffee","alkohol"].indexOf(hol("seite","start"))>=0?hol("seite","start"):"start";
 function $(s){return document.querySelector(s);}
 function esc(s){return (""+s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function z2(n){return (n<10?"0":"")+n;}
@@ -215,13 +218,12 @@ function ton(nurWecken){if(!E.ton)return;try{if(!AC){if(navigator.audioSession)n
 var WL=null;
 function wach(){if(!navigator.wakeLock||document.hidden)return;var an=T&&T.start&&!T.edit&&SEITE==="training";if(an&&!WL)navigator.wakeLock.request("screen").then(function(w){WL=w;w.addEventListener("release",function(){if(WL===w)WL=null;});}).catch(function(){});else if(!an&&WL){WL.release();WL=null;}}
 /* Ansichten */
-function male(){var y=scrollY;$("#app").innerHTML=SEITE==="training"&&T?vTraining():SEITE==="essen"?vEssen():SEITE==="kaffee"?vKaffee():vStart();if(B!==bScan)camAus();$("#blatt").innerHTML=B?'<div class="grau" data-t="blattzu"><div class="blatt" role="dialog" aria-modal="true">'+B()+'</div></div>':"";document.body.style.overflow=B?"hidden":"";if(scrollY!==y)scrollTo(0,y);tick();wach();}
+function male(){var y=scrollY;$("#app").innerHTML=SEITE==="training"&&T?vTraining():SEITE==="essen"?vEssen():SEITE==="kaffee"?vKaffee():SEITE==="alkohol"?vAlk():vStart();if(B!==bScan)camAus();$("#blatt").innerHTML=B?'<div class="grau" data-t="blattzu"><div class="blatt" role="dialog" aria-modal="true">'+B()+'</div></div>':"";document.body.style.overflow=B?"hidden":"";if(scrollY!==y)scrollTo(0,y);tick();wach();}
 function zuletztG(g){var r="",e=null;einheiten().forEach(function(x){if(x.g===g){r=x.d;e=x;}});if(!e){var n=START[g].concat(plan(g).map(function(p){return p.n;}));(D&&D.wochen||[]).forEach(function(w){if(n.some(function(k){return w.u&&w.u[k];}))r=w.von;});}return {d:r,e:e};}
 function vor(d){var t=Math.round((alsDatum(tag())-alsDatum(d))/864e5);return t<=0?"heute":t===1?"gestern":"vor "+t+" Tagen";}
 function vStart(){
-  var h='<div class="seite mitnav"><div class="kopf"><h1>Training</h1><span class="leise">KW '+kw(new Date())+' · '+schoen(tag())+'</span></div>';
+  var wl=vWoche(),h='<div class="seite mitnav'+(wl?" mitwoche":"")+'">'+wl+'<div class="kopf"><h1>Training</h1><span class="leise">KW '+kw(new Date())+' · '+schoen(tag())+'</span></div>';
   if(!D)return h+(FEHLER?'<div class="karte hin warn zw"><b>Laden fehlgeschlagen</b><span>'+esc(FEHLER==="Load failed"||FEHLER==="Failed to fetch"?"Keine Verbindung.":FEHLER)+'</span><button class="kn haupt" data-t="laden">Erneut versuchen</button></div>':'<p class="leise zw" role="status">Trainingsdaten werden geladen …</p>')+'</div>'+leisteUnten();
-  if(!T)h+=vGut();
   if(T){var ok=0,al=0;T.ueb.forEach(function(u){u.saetze.forEach(function(s){al++;if(s.ok)ok++;});});h+='<div class="karte hin zw"><div><h2>'+(T.edit?"Bearbeitung offen: ":T.start?"Läuft gerade: ":"Vorbereitet: ")+GNAME[T.g]+'</h2><span>'+ok+' von '+al+' Sätzen erledigt'+(T.start&&!T.edit?' · <span data-uhr></span>':"")+'</span></div><div class="reihe"><button class="kn haupt" data-t="weiter">Weiter</button><button class="kn rot" data-t="verwerfen">Verwerfen</button></div></div>';}
   if(Q.length){var f=Q[0].fehler;h+='<div class="karte hin warn zw"><div><b>'+(f?"Speichern abgelehnt":"Wartet auf Verbindung")+'</b><br>'+(f?esc(f)+". Deine Eingaben sind noch auf dem Handy.":(Q.length===1?"1 Änderung ist":Q.length+" Änderungen sind")+" sicher auf dem Handy und wird automatisch gesendet.".replace("wird",Q.length===1?"wird":"werden"))+'</div><div class="reihe"><button class="kn" data-t="laden">Jetzt senden</button>'+(f&&Q[0].einheit&&!T?'<button class="kn" data-t="qedit">Bearbeiten</button>':"")+(f?'<button class="kn rot" data-t="qweg">Verwerfen</button>':"")+'</div></div>';}
   else if(FEHLER)h+='<p class="leise" role="status" style="margin-top:12px">Offline: Du siehst den letzten Stand. Trainieren geht trotzdem.</p>';
@@ -416,42 +418,43 @@ function alsProdukt(p,z){var o={id:p.id,n:p.n,k:p.k,e:p.e,h:p.h,f:p.f,pg:p.pg||0
 function ein(p){return p.ml?"ml":"g";}
 function trageEin(p,g,h){if(ESLOT==null)ESLOT=slotJetzt();p=voll(p);var w=werteE(p,g),z=Date.now();tue([{eintrag:Object.assign({id:neuId(),d:ETAG,s:ESLOT,n:p.n,g:g,p:p.id},wann(h),w)},{produkt:alsProdukt(p,{lg:g,z:z})}]);EAN++;toast(p.n+" eingetragen");}
 /* Ansicht Ernaehrung */
-function leisteUnten(){return '<nav class="nav" aria-label="Bereiche"><button data-t="nav" data-n="start" aria-current="'+(SEITE==="start")+'">'+I.hantel+'Training</button><button data-t="nav" data-n="essen" aria-current="'+(SEITE==="essen")+'">'+I.essen+'Ernährung</button><button data-t="nav" data-n="kaffee" aria-current="'+(SEITE==="kaffee")+'">'+I.tasse+'Espresso</button></nav>';}
+function leisteUnten(){return '<nav class="nav" aria-label="Bereiche"><button data-t="nav" data-n="start" aria-current="'+(SEITE==="start")+'">'+I.hantel+'Training</button><button data-t="nav" data-n="essen" aria-current="'+(SEITE==="essen")+'">'+I.essen+'Ernährung</button><button data-t="nav" data-n="kaffee" aria-current="'+(SEITE==="kaffee")+'">'+I.tasse+'Espresso</button><button data-t="nav" data-n="alkohol" aria-current="'+(SEITE==="alkohol")+'">'+I.bier+'Alkohol</button></nav>';}
 /* Zusatzwerte, eingeklappt. Richtwerte: DGE (Ballaststoffe, Salz, gesaettigte Fette hoechstens 10 % der Kalorien) */
 function vMehr(a,z){if(!a.length)return "";var h='<div class="mehr"><button class="mehrk" data-t="emehr" aria-expanded="'+!!E.mehr+'">Mehr Nährwerte '+I.zu+'</button>';if(!E.mehr)return h+'</div>';var luecke={};
   h+=MEHR.map(function(m){var n=0,su=a.reduce(function(s,x){if(x[m[0]]==null){n++;luecke[x.id]=1;return s;}return s+x[m[0]];},0),max=m[0]==="gf"?Math.round(z.k*.1/9):m[2],ri=m[0]==="gf"?m[3]+max+" g":m[3],gut=m[0]==="ba"?su>=max:null,zuviel=(m[0]==="sa"||m[0]==="gf")&&su>max;
     return '<div class="mz3"><span>'+m[1]+'</span><b class="'+(gut?"auf":zuviel?"ab":"")+'">'+(n===a.length?"–":(n?"ab ":"")+kg(m[0]==="sa"?r1(su):Math.round(su))+" g")+'</b><span class="leise">'+(ri||"inkl. Obst, Milch")+'</span></div>';}).join("");
   var l=Object.keys(luecke).length;return h+'<p class="leise klein">'+(l?"Bei "+l+" von "+a.length+" Einträgen fehlen Angaben, die echten Werte liegen höher. ":"")+'Richtwerte der DGE für Erwachsene.</p></div>';}
 /* Guter Tag: Essen im Rahmen und Training oder Ruhetag. Die Regel rechnet der Server (gute_tage), das Handy ergaenzt nur, was gerade eingetragen wurde */
-var API3="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/heute",G=hol("gut",null),RQ=hol("ruhewarte",{}),TQ=hol("trinkwarte",{}),TSENDET=false,GTAG=null,GLAEDT=false,GSENDET=false;
+var API3="https://tpdpkwrzdjzmygpulvru.supabase.co/functions/v1/heute",G=hol("gut",null),RQ=hol("ruhewarte",{}),AQ=hol("alkwarte",[]),ASENDET=false,GTAG=null,GLAEDT=false,GSENDET=false;
 function netz3(b){return fetch(API3,{method:b?"POST":"GET",headers:Object.assign({"x-geraet":geraet()},b?{"Content-Type":"application/json"}:{}),body:b?JSON.stringify(b):undefined,cache:"no-store"}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.fehler||"Fehler "+r.status);e.fest=r.status===400;throw e;}return j;});});}
 function sendeR(){var d=Object.keys(RQ)[0];if(!d||GSENDET||!AN)return Promise.resolve();GSENDET=true;var an=RQ[d];
   function fertig(){if(RQ[d]===an)delete RQ[d];leg("ruhewarte",RQ);GSENDET=false;}
   return netz3({ruhetag:{d:d,an:an}}).then(function(){fertig();if(G){G.marken=(G.marken||[]).filter(function(x){return x!==d;}).concat(an?[d]:[]);leg("gut",G);}return sendeR();},function(e){if(e.fest){fertig();toast("Ruhetag abgelehnt: "+e.message);return sendeR();}GSENDET=false;throw e;});}
-function sendeT(){var d=Object.keys(TQ)[0];if(!d||TSENDET||!AN)return Promise.resolve();TSENDET=true;var an=TQ[d];
-  function fertig(){if(TQ[d]===an)delete TQ[d];leg("trinkwarte",TQ);TSENDET=false;}
-  return netz3({trinktag:{d:d,an:an}}).then(function(){fertig();if(G){G.alk=(G.alk||[]).filter(function(x){return x!==d;}).concat(an?[d]:[]);leg("gut",G);}return sendeT();},function(e){if(e.fest){fertig();toast("Eintrag abgelehnt: "+e.message);return sendeT();}TSENDET=false;throw e;});}
-function gAlk(d){return TQ[d]!=null?TQ[d]:!!(G&&(G.alk||[]).indexOf(d)>=0);}
-function ladeG(){if(!AN||GLAEDT)return Promise.resolve();GLAEDT=true;return sendeR().then(sendeT).then(function(){return netz3();}).then(function(v){G=v;leg("gut",v);}).catch(function(){}).then(function(){GLAEDT=false;if(SEITE==="start"&&!B)male();});}
+/* Getränke: Liste je Abend. Bis 5 Uhr früh zählt alles zum Vorabend */
+function aTag(t){return tag(new Date(t-5*36e5));}
+function aAm(d){var l=G&&G.getraenke&&G.getraenke[d];l=Array.isArray(l)?l.slice():[];AQ.forEach(function(o){var g=o.getraenk||o.getraenkweg;if(g.d!==d)return;l=l.filter(function(x){return x.id!==g.id;});if(o.getraenk)l.push({id:g.id,t:g.t,a:g.a});});return l.sort(function(a,b){return a.t-b.t;});}
+function aTu(ops){AQ=AQ.concat(ops);if(!leg("alkwarte",AQ))toast("Achtung: Speicher auf dem Handy ist voll");sendeA().then(ladeG).catch(function(){if(SEITE==="alkohol"&&!B)male();});}
+function sendeA(){if(!AQ.length||ASENDET||!AN)return Promise.resolve();ASENDET=true;var o=AQ[0];
+  function fertig(ok){var g=o.getraenk||o.getraenkweg;if(ok&&G){G.getraenke=G.getraenke||{};var l=(Array.isArray(G.getraenke[g.d])?G.getraenke[g.d]:[]).filter(function(x){return x.id!==g.id;});if(o.getraenk)l.push({id:g.id,t:g.t,a:g.a});if(l.length)G.getraenke[g.d]=l;else delete G.getraenke[g.d];leg("gut",G);}
+    AQ=AQ.filter(function(x){return x!==o;});leg("alkwarte",AQ);ASENDET=false;}
+  return netz3(o).then(function(){fertig(true);return sendeA();},function(e){if(e.fest){fertig();toast("Eintrag abgelehnt: "+e.message);return sendeA();}ASENDET=false;throw e;});}
+function ladeG(){if(!AN||GLAEDT)return Promise.resolve();GLAEDT=true;return sendeR().then(sendeA).then(function(){return netz3();}).then(function(v){G=v;leg("gut",v);}).catch(function(){}).then(function(){GLAEDT=false;if((SEITE==="start"||SEITE==="alkohol")&&!B)male();});}
 function gMarke(d){return RQ[d]!=null?RQ[d]:!!(G&&(G.marken||[]).indexOf(d)>=0);}
 function gSport(d){var x=G&&G.tage.filter(function(t){return t.d===d;})[0];return !!(x&&x.sp)||einheiten().some(function(e){return e.d===d;});}
 function gRuhe(d){if(!gMarke(d)||gSport(d))return false;var n=0;for(var x=montag(alsDatum(d));x<d;x=tagPlus(x,1))if(gMarke(x)&&!gSport(x))n++;return n<(G?G.regel.ruhe:2);}
 function gTag(d){var r=G.regel,x=G.tage.filter(function(t){return t.d===d;})[0]||{},l=S&&S.tage&&S.tage[d]||[],su=l.length?summeE(l):null,k=su?su.k:x.k,e=su?su.e:x.e,es=k!=null&&k>=r.mn&&k<=r.mx&&(e||0)>=r.ew,sp=gSport(d),ru=gRuhe(d);return {k:k,e:e,es:es,sp:sp,ru:ru,g:es&&(sp||ru)};}
-function vGut(){
-  if(!AN)return '<div class="karte zw"><h2>Guter Tag</h2><p class="leise" style="margin-top:4px">Schalte zuerst dieses iPhone unter „Ernährung“ frei. Dann siehst du hier deine 80 %.</p></div>';
-  if(!G)return '<div class="karte zw"><h2>Guter Tag</h2><p class="leise" role="status" style="margin-top:4px">Wird geladen, sobald du Verbindung hast.</p></div>';
-  var h=tag(),mo=montag(new Date()),d=GTAG&&GTAG>=mo&&GTAG<=h?GTAG:h,t=gTag(d),r=G.regel,j=h.slice(0,4),wo=0,frei=0,x;
+/* Wochenleiste: sieben Punkte, bleibt beim Scrollen oben. Ein Tipp auf den Tag zeigt, was zählt */
+function vWoche(){if(!AN||!G)return "";var h=tag(),mo=montag(new Date());
+  return '<div class="woche" role="group" aria-label="Gute Tage diese Woche">'+[0,1,2,3,4,5,6].map(function(i){var y=tagPlus(mo,i),z=y>h,g=!z&&gTag(y).g;return '<button data-t="gtag" data-d="'+y+'" class="'+(g?"g":"")+(y===h?" h":"")+'"'+(z?" disabled":"")+' aria-label="'+(y===h?"Heute":schoen(y))+(g?", guter Tag":z?"":", noch kein guter Tag")+'"><i>'+(g?I.haken:"")+'</i>'+["Mo","Di","Mi","Do","Fr","Sa","So"][i]+'</button>';}).join("")+'</div>';}
+function bTag(){var h=tag(),mo=montag(new Date()),d=GTAG||h,t=gTag(d),r=G.regel,j=h.slice(0,4),wo=0,frei=0,x;
   for(var i=0;i<7;i++){x=tagPlus(mo,i);if(x<=h&&gTag(x).g)wo++;if(x!==d&&gMarke(x)&&!gSport(x))frei++;}
   var a=0,n=0;for(x=j+"-01-01";x<=h;x=tagPlus(x,1)){var g=gTag(x).g;if(x<h||g){n++;if(g)a++;}}
   var ess=t.k==null?"noch nichts eingetragen":tz(t.k)+" kcal, "+Math.round(t.e||0)+" g Protein",mark=gMarke(d)&&!t.sp;
-  var am=0;for(x=d.slice(0,7)+"-01";x<=h&&x.slice(0,7)===d.slice(0,7);x=tagPlus(x,1))if(gAlk(x))am++;
   function zl(ja,titel,text,knopf){return '<div class="gtz"><i class="'+(ja?"ja":"")+'" role="img" aria-label="'+(ja?"erfüllt":"offen")+'">'+I.haken+'</i><span><b>'+titel+'</b><span class="leise">'+text+'</span></span>'+(knopf||"")+'</div>';}
-  return '<section class="karte zw"><div class="gtk"><h2>'+(t.g?"Guter Tag ✓":d===h?"Heute":tagName(d))+'</h2><span class="leise">'+(t.g&&d!==h?tagName(d):"")+'</span></div>'
+  return '<h2>'+(d===h?"Heute":tagName(d))+(t.g?", guter Tag":"")+'</h2><div style="margin-top:12px">'
     +zl(t.es,"Essen",ess+'<br>Ziel: '+tz(r.mn)+' bis '+tz(r.mx)+' kcal, ab '+r.ew+' g')
     +zl(t.sp||t.ru,"Bewegung",t.sp?"Training gemacht":t.ru?"Ruhetag, zählt mit":mark?"Schon "+r.ruhe+" Ruhetage diese Woche":"Training oder Ruhetag",t.sp?"":'<button class="kn" data-t="gruhe" data-d="'+d+'" aria-pressed="'+mark+'"'+(!mark&&frei>=r.ruhe?" disabled":"")+'>Ruhetag</button>')
-    +'<div class="gtz alk"><i class="" aria-hidden="true"></i><span><b>Alkohol</b><span class="leise">'+(am===1?"1 Tag":am+" Tage")+' diesen Monat, höchstens 2</span></span><button class="kn" data-t="galk" data-d="'+d+'" aria-pressed="'+gAlk(d)+'">Getrunken</button></div>'
-    +'<div class="gtw">'+[0,1,2,3,4,5,6].map(function(i){var y=tagPlus(mo,i),z=y>h,g=!z&&gTag(y).g;return '<button data-t="gtag" data-d="'+y+'" class="'+(g?"g":"")+'" aria-pressed="'+(y===d)+'"'+(z?" disabled":"")+' aria-label="'+schoen(y)+(g?", guter Tag":"")+'"><i></i>'+["Mo","Di","Mi","Do","Fr","Sa","So"][i]+'</button>';}).join("")+'</div>'
-    +'<p class="leise" style="margin-top:8px">'+(wo===1?"1 guter Tag":wo+" gute Tage")+' diese Woche, 5 bis 6 reichen.'+(+j>=2027&&n?'<br>'+j+': '+Math.round(a/n*100)+' % ('+a+' von '+n+(n===1?' Tag':' Tagen')+'), Ziel 80 %.':"")+'</p></section>';}
+    +'</div><p class="leise" style="margin:12px 0">'+(wo===1?"1 guter Tag":wo+" gute Tage")+' diese Woche, 5 bis 6 reichen.'+(+j>=2027&&n?'<br>'+j+': '+Math.round(a/n*100)+' % ('+a+' von '+n+(n===1?' Tag':' Tagen')+'), Ziel 80 %.':"")+'</p><button class="kn voll" data-t="blattzu2">Fertig</button>';}
 /* Tagesbilanz: Bogen mit 270 Grad, links/Mitte/rechts und drei Balken; Umschalter Verzehrt/Übrig */
 function vBilanz(s,z){var ue=E.emodus==="uebrig",rest=z.k-s.k,dr=rest<0,q=Math.max(0,Math.min(1,(ue?rest:s.k)/z.k)),R=88,U=2*Math.PI*R,L=U*.75,RT=[tz(Math.abs(rest)),dr?"Drüber":"Übrig"],VZ=[tz(s.k),"Verzehrt"],mi=ue?RT:VZ,li=ue?VZ:RT;
   function bogen(l,f){return '<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="'+f+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+l.toFixed(1)+' '+(U+10).toFixed(1)+'" transform="rotate(135 100 100)"/>';}
@@ -572,10 +575,9 @@ function online(){var q=ESUCHE.trim(),st=EONLINE={q:q,laedt:true,l:[]},w=norm(q)
 function mTreffer(){var e=$("#etreffer");if(e)e.innerHTML=trefferE();}
 function findeP(id){return produkt(id)||(EONLINE&&EONLINE.l||[]).filter(function(p){return p.id===id;})[0]||pdCode(id);}
 Object.assign(TU,{
-  gtag:function(b){GTAG=b.dataset.d===tag()?null:b.dataset.d;male();},
-  galk:function(b){var d=b.dataset.d;TQ[d]=!gAlk(d);if(!leg("trinkwarte",TQ))toast("Achtung: Speicher auf dem Handy ist voll");male();sendeT().then(ladeG).catch(function(){toast("Wird gesendet, sobald du Verbindung hast");});},
+  gtag:function(b){GTAG=b.dataset.d;zeigeBlatt(bTag);},
   gruhe:function(b){var d=b.dataset.d;RQ[d]=!gMarke(d);if(!leg("ruhewarte",RQ))toast("Achtung: Speicher auf dem Handy ist voll");male();sendeR().then(ladeG).catch(function(){toast("Wird gesendet, sobald du Verbindung hast");});},
-  nav:function(b){SEITE=b.dataset.n;leg("seite",SEITE);F=null;if(SEITE==="start"){GTAG=null;ladeG();}if(SEITE==="essen"){ETAG=tag();ESLOT=null;ladeE();pdPruefen();}else{PD=null;if(SEITE==="kaffee")ladeE();}male();scrollTo(0,0);},
+  nav:function(b){SEITE=b.dataset.n;leg("seite",SEITE);F=null;if(SEITE==="start"||SEITE==="alkohol"){ATAG=null;ladeG();}if(SEITE==="essen"){ETAG=tag();ESLOT=null;ladeE();pdPruefen();}else{PD=null;if(SEITE==="kaffee")ladeE();}male();scrollTo(0,0);},
   pdholen:pdHolen,emodus:function(b){E.emodus=b.dataset.n;leg("einst",E);male();},
   freischalten:function(b){b.disabled=true;EFEHLER="";try{anmelden().then(function(){return ladeE();}).then(function(){ladeG();}).then(male,function(e){EFEHLER=fehlerText(e);male();});}catch(e){toast(e.message);}},
   etag:function(b){var d=tagPlus(ETAG,+b.dataset.n);if(d>tag()||d<tagPlus(tag(),-59))return;ETAG=d;male();},
@@ -600,6 +602,34 @@ Object.assign(TU,{
     var hz=$("#uhrz").value,zt=EK&&(hz===(EK.uo?"":uhr(EK.t)))?(EK.uo?{t:EK.t,uo:1}:{t:EK.t}):EK||hz!==$("#uhrz").defaultValue?wann(hz):wann(ETAG===tag()?"":hz),alt=EK;
     tue([{eintrag:Object.assign({id:alt?alt.id:neuId(),d:ETAG,s:ESLOT,n:sauber($("#f_n").value)||"Schnelleintrag",g:0,k:Math.round(k),e:r1(e||0),h:r1(h||0),f:r1(f||0)},zt)}]);B=null;male();toast(alt?"Geändert":"Eingetragen");},
   meldung:function(){if(E.meldung){E.meldung=false;leg("einst",E);netz2({weckerweg:true}).catch(function(){});male();}else meldungAn();}
+});
+/* Alkohol: ein Tipp zählt ein Getränk. Reiner Alkohol = Menge x Volumenprozent x 0,8 (Bier 0,5 l 5 %, Shot 2 cl 40 %, Wein 0,2 l 12 %) */
+var AART={b:["Bier","Bier",20,"0,5 l"],s:["Shot","Shots",6,"2 cl"],w:["Wein","Wein",19,"Glas 0,2 l"]},ATAG=null,AE=null;
+I.bier='<svg viewBox="0 0 24 24"><path d="M5 8h10v11a2 2 0 01-2 2H7a2 2 0 01-2-2zM15 10h2.5a2.500 2.500 0 012.500 2.500v3a2.500 2.500 0 01-2.500 2.500H15M8.500 12v5M11.500 12v5M5 8a2.500 2.500 0 011.500-4.500A3.500 3.500 0 0113 4a2.300 2.300 0 012 4"/></svg>';
+I.shot='<svg viewBox="0 0 24 24"><path d="M6 5h12l-2 15H8zM7 11h10"/></svg>';I.wein='<svg viewBox="0 0 24 24"><path d="M7 3h10l.5 5a5.500 5.500 0 01-11 0zM12 13.500V21M8.500 21h7M6.700 8h10.600"/></svg>';
+function aZahl(l,a){return l.filter(function(x){return x.a===a;}).length;}
+function aText(l){return ["b","s","w"].map(function(a){var n=aZahl(l,a);return n?n+" "+AART[a][n===1?0:1]:"";}).filter(Boolean).join(", ");}
+function aTage(){var o={};Object.keys(G&&G.getraenke||{}).forEach(function(d){o[d]=1;});AQ.forEach(function(x){var g=x.getraenk||x.getraenkweg;o[g.d]=1;});return Object.keys(o).filter(function(d){return aAm(d).length||(G&&G.getraenke&&G.getraenke[d]===1);}).sort().reverse();}
+function vAlk(){var h='<div class="seite mitnav kaf"><div class="kopf"><h1>Alkohol</h1></div>';if(!AN)return h+'</div>'+vFrei();
+  var he=aTag(Date.now()),ge=tagPlus(he,-1),d=ATAG||he,l=aAm(d),n=l.length,gr=l.reduce(function(s,x){return s+AART[x.a][2];},0),al=aTage(),mo=al.filter(function(x){return x.slice(0,7)===he.slice(0,7);}).length;
+  h+='<div class="slots zweier" role="radiogroup" aria-label="Abend">'+[[ge,"Gestern"],[he,"Heute"]].map(function(x){return '<button role="radio" aria-checked="'+(d===x[0])+'" data-t="atag" data-d="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>'
+    +'<div class="azahl" role="status"><b>'+n+'</b><span>'+(n===1?"Getränk":"Getränke")+(n?" · ca. "+gr+" g Alkohol":"")+'</span></div>'
+    +'<div class="aplus">'+["b","s","w"].map(function(a){var z=aZahl(l,a);return '<button data-t="aplus" data-a="'+a+'" aria-label="'+(a==="w"?"1 Glas Wein":"1 "+AART[a][0])+' hinzufügen">'+I[{b:"bier",s:"shot",w:"wein"}[a]]+'<b>+1 '+AART[a][0]+'</b><span>'+(z?z+" gezählt":AART[a][3])+'</span></button>';}).join("")+'</div>'
+    +(AQ.length?'<p class="leise" role="status" style="margin-top:12px">Wird gesendet, sobald du Verbindung hast.</p>':"");
+  if(n)h+='<h2 class="kh">'+(d===he?"Heute":"Gestern")+'</h2>'+l.slice().reverse().map(function(x){return '<button class="liste" data-t="aedit" data-id="'+x.id+'"><b>'+(x.a==="w"?"Glas Wein":AART[x.a][0])+'</b><span class="leise">'+uhr(x.t)+' Uhr</span></button>';}).join("");
+  h+='<h2 class="kh">Dieser Monat</h2><p class="leise">'+(mo?mo+(mo===1?" Tag":" Tage")+" mit Alkohol, höchstens 2 sind dein Ziel.":"Bisher kein Tag mit Alkohol. Höchstens 2 sind dein Ziel.")+'</p>';
+  var alt=al.filter(function(x){return x!==d;}).slice(0,8);
+  if(alt.length)h+='<h2 class="kh">Letzte Abende</h2>'+alt.map(function(x){return '<div class="liste"><b>'+tagName(x)+'</b><span class="leise">'+(aText(aAm(x))||"ohne Menge")+'</span></div>';}).join("");
+  return h+'<p class="leise klein" style="margin-top:16px">Bis 5 Uhr früh zählt alles zum Vorabend. Gerechnet mit Bier 0,5 l, Shot 2 cl und Wein 0,2 l.</p></div>'+leisteUnten();}
+function bAlk(){return '<h2>'+(AE.a==="w"?"Glas Wein":AART[AE.a][0])+'</h2><div class="slots" style="grid-template-columns:repeat(3,1fr)" role="radiogroup" aria-label="Getränk">'+["b","s","w"].map(function(a){return '<button role="radio" aria-checked="'+(AE.a===a)+'" data-t="aart" data-a="'+a+'">'+AART[a][0]+'</button>';}).join("")+'</div>'+uhrFeld(uhr(AE.t))+'<button class="kn haupt voll" data-t="aok">Fertig</button><button class="kn voll rot" data-t="aweg">Löschen</button>';}
+function aZeit(){var v=$("#uhrz").value;if(!v||v===uhr(AE.t))return AE.t;return zeitAus(+v.slice(0,2)<5?tagPlus(AE.d,1):AE.d,v);}
+Object.assign(TU,{
+  atag:function(b){ATAG=b.dataset.d===aTag(Date.now())?null:b.dataset.d;male();},
+  aplus:function(b){var a=b.dataset.a,he=aTag(Date.now()),d=ATAG||he,l=aAm(d),t=d===he?Date.now():Math.max(zeitAus(d,"21:00"),l.length?l[l.length-1].t+6e4:0);aTu([{getraenk:{id:neuId(),d:d,t:Math.round(t),a:a}}]);male();toast((a==="w"?"Glas Wein":AART[a][0])+" gezählt");},
+  aedit:function(b){var d=ATAG||aTag(Date.now());AE=Object.assign({d:d},aAm(d).filter(function(x){return x.id===b.dataset.id;})[0]);zeigeBlatt(bAlk);},
+  aart:function(b){AE.t=aZeit();AE.a=b.dataset.a;male();},
+  aok:function(){AE.t=aZeit();if(AE.t>Date.now()+6e4){toast("Die Uhrzeit liegt in der Zukunft");return;}B=null;aTu([{getraenk:{id:AE.id,d:AE.d,t:Math.round(AE.t),a:AE.a}}]);male();},
+  aweg:function(){B=null;aTu([{getraenkweg:{id:AE.id,d:AE.d}}]);male();toast("Gelöscht");}
 });
 /* Espresso: ein Tipp zaehlt. Koffein je Getraenk nach EFSA (Espresso 60 ml 80 mg, Filterkaffee 200 ml 90 mg), Cappuccino = ein Espresso */
 var KARM_A="",KART={e:["Espresso",80],c:["Cappuccino",80],k:["Kaffee",90]},KARM=0,KE=null;
